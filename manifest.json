@@ -1,7 +1,7 @@
 {
   "name": "Vibra Sampler · Sintetizador, sampler y ritmos",
   "short_name": "Vibra Sampler",
-  "description": "Sintetizador con sonidos reales, sampler estilo SK-5, caja de ritmos 808/909 y efectos para hacer música electrónica. Creado por Vibarachokit (Ibar Araya).",
+  "description": "Sintetizador con 50 sonidos reales de sintes clásicos, sampler estilo SK-5, caja de ritmos 808/909 y efectos para hacer música electrónica. Creado por Vibarachokit (Ibar Araya).",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

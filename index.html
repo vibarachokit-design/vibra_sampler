@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vibra Sampler · Sintetizador, sampler y ritmos</title>
-<meta name="description" content="Vibra Sampler: sintetizador con sonidos reales, sampler estilo SK-5, caja de ritmos 808/909, arpegiador y efectos para hacer música electrónica en el navegador.">
+<meta name="description" content="Vibra Sampler: sintetizador con 50 sonidos reales de sintes clásicos, sampler estilo SK-5, caja de ritmos 808/909, arpegiador y efectos para hacer música electrónica en el navegador.">
 <meta name="author" content="Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit">
 <meta name="theme-color" content="#141518">
 <link rel="manifest" href="manifest.json">
@@ -55,6 +55,18 @@
         <h2><img class="hi" src="assets/tab-sonidos.webp" alt="">Sonidos <small>elige un instrumento y tócalo abajo, con el teclado del computador o un teclado MIDI</small></h2>
         <div id="presets" class="presets"></div>
       </div>
+      <div class="card" id="realCard">
+        <h2>Sonidos reales <small>50 samples grabados de sintes clásicos (Juno 60, OB-6, Prophet, MC-202, OP-1…): escúchalos, tócalos con 🎹 o cárgalos en un pad A–D</small></h2>
+        <div class="row wrap between">
+          <div class="chips" id="realCats" role="group" aria-label="Categorías"></div>
+          <div class="row wrap">
+            <label class="fld chk"><input type="checkbox" id="realSync"> Ajustar loops al tempo</label>
+            <button class="btn" id="realStop">■ Silenciar</button>
+          </div>
+        </div>
+        <div id="realList" class="rlist"></div>
+        <p class="hint">Con <b>Ajustar loops al tempo</b>, cada loop se acelera o frena para calzar con los BPM y, si el ritmo está sonando, entra justo en el siguiente compás. Fuente: <i>50 Best Free Synth Samples</i> de LANDR.</p>
+      </div>
       <div class="card">
         <h2>Forma del sonido <small>envolvente, filtro y carácter</small></h2>
         <div class="knobs" id="synthKnobs"></div>
@@ -100,6 +112,7 @@
         <h2><img class="hi" src="assets/tab-ritmo.webp" alt="">Caja de ritmos <small>toca un paso para activarlo · otra vez para acentuarlo · otra vez para borrarlo</small></h2>
         <div class="row wrap">
           <label class="fld">Patrón<select id="patSel"></select></label>
+          <label class="fld">Loop real<select id="ritLoop"></select></label>
           <label class="fld">Kit<select id="kitSel"><option value="808">TR-808 (redondo)</option><option value="909">TR-909 (golpeado)</option><option value="lofi">Lo-fi (sucio)</option></select></label>
           <button class="btn" id="seqClear">Borrar patrón</button>
         </div>
@@ -157,6 +170,7 @@
     <img class="dlglogo" src="assets/wordmark.webp" alt="Vibra Sampler"><div class="row between"><h2>Cómo usar Vibra Sampler</h2><button class="btn" id="aboutClose" aria-label="Cerrar">✕</button></div>
     <ol>
       <li><b>Sonidos:</b> elige un instrumento y toca el teclado de abajo (puedes deslizar el dedo).</li>
+      <li><b>Sonidos reales:</b> 50 loops y one-shots de sintes grabados. Escúchalos, tócalos en el teclado o cárgalos en un banco; en <b>Ritmo</b> elige un <b>Loop real</b> y sonará a compás con el beat.</li>
       <li><b>Sampler:</b> graba tu voz, un objeto o lo que suena en la app en los bancos A–D, recórtalo y tócalo afinado en el teclado o como pad.</li>
       <li><b>Ritmo:</b> elige un patrón, toca ▶ y arma tu beat. Los pads del sampler también se secuencian.</li>
       <li><b>Arpegiador y LFO</b> para líneas electrónicas y wobble; <b>Efectos</b> para reverb, eco, distorsión y lo-fi.</li>

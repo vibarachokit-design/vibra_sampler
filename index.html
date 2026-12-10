@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vibra Sampler · Sintetizador, sampler y ritmos</title>
+<meta name="description" content="Vibra Sampler: sintetizador con sonidos reales, sampler estilo SK-5, caja de ritmos 808/909, arpegiador y efectos para hacer música electrónica en el navegador.">
+<meta name="author" content="Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit">
+<meta name="theme-color" content="#141518">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vibra Sampler">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <h1 class="sr-only">Vibra Sampler · Sinte · Sampler · Ritmos</h1>
+      <img class="logo" src="assets/logo-icon.webp" alt="" width="180" height="176">
+      <img class="wmimg" src="assets/wordmark.webp" alt="Vibra Sampler · Sinte · Sampler · Ritmos" width="640" height="200">
+    </div>
+
+    <div class="lcd" aria-live="polite">
+      <div class="lcd-text"><div id="lcd1">01 PIANO DE COLA</div><div id="lcd2">BPM 124 · OCT 4</div></div>
+      <canvas id="scope" width="240" height="64" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="transport">
+      <button id="playBtn" class="tbtn play" title="Tocar / detener ritmo (Espacio)" aria-label="Tocar ritmo">▶</button>
+      <div class="bpm"><button id="bpmDown" aria-label="Bajar tempo">−</button><div><b id="bpmVal">124</b><small>BPM</small></div><button id="bpmUp" aria-label="Subir tempo">+</button></div>
+      <button id="recBtn" class="tbtn rec" title="Grabar todo lo que suena en WAV">● REC</button>
+      <button id="aboutBtn" class="tbtn ghost" title="Ayuda y créditos" aria-label="Ayuda y créditos">?</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-t="sonidos" aria-selected="true"><img class="ti" src="assets/tab-sonidos.webp" alt="">Sonidos</button>
+    <button role="tab" data-t="sampler"><img class="ti" src="assets/tab-sampler.webp" alt="">Sampler</button>
+    <button role="tab" data-t="ritmo"><img class="ti" src="assets/tab-ritmo.webp" alt="">Ritmo</button>
+    <button role="tab" data-t="efectos"><img class="ti" src="assets/tab-efectos.webp" alt="">Efectos</button>
+  </nav>
+
+  <main>
+    <!-- ======== SONIDOS ======== -->
+    <section class="tab on" id="t-sonidos">
+      <div class="card">
+        <h2><img class="hi" src="assets/tab-sonidos.webp" alt="">Sonidos <small>elige un instrumento y tócalo abajo, con el teclado del computador o un teclado MIDI</small></h2>
+        <div id="presets" class="presets"></div>
+      </div>
+      <div class="card">
+        <h2>Forma del sonido <small>envolvente, filtro y carácter</small></h2>
+        <div class="knobs" id="synthKnobs"></div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h2>Arpegiador <label class="sw"><input type="checkbox" id="arpOn"><span></span></label></h2>
+          <div class="row wrap">
+            <label class="fld">Modo<select id="arpMode"><option value="up">Subir</option><option value="down">Bajar</option><option value="updown">Subir y bajar</option><option value="random">Aleatorio</option><option value="order">Orden tocado</option></select></label>
+            <label class="fld">Velocidad<select id="arpRate"><option>1/4</option><option>1/8</option><option selected>1/16</option><option>1/8T</option><option>1/16T</option><option>1/32</option></select></label>
+            <label class="fld">Octavas<select id="arpOct"><option>1</option><option selected>2</option><option>3</option></select></label>
+            <label class="fld chk"><input type="checkbox" id="arpLatch"> Mantener (latch)</label>
+          </div>
+          <div class="knobs sm" id="arpKnobs"></div>
+        </div>
+        <div class="card">
+          <h2>LFO <small>vibrato, wobble o trémolo</small></h2>
+          <div class="row wrap">
+            <label class="fld">Destino<select id="lfoDest"><option value="off">Apagado</option><option value="filter">Filtro (wobble)</option><option value="pitch">Tono (vibrato)</option><option value="amp">Volumen (trémolo)</option></select></label>
+            <label class="fld">Velocidad<select id="lfoRate"><option>1/1</option><option>1/2</option><option selected>1/4</option><option>1/8</option><option>1/16</option><option>1/4T</option><option>1/8T</option><option value="free">Libre 5,5 Hz</option></select></label>
+          </div>
+          <div class="knobs sm" id="lfoKnobs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== SAMPLER ======== -->
+    <section class="tab" id="t-sampler">
+      <div class="card">
+        <h2><img class="hi" src="assets/tab-sampler.webp" alt="">Sampler <small>4 bancos al estilo SK-5: graba cualquier sonido y tócalo en el teclado</small></h2>
+        <div class="row wrap">
+          <label class="fld">Grabar desde<select id="recSrc"><option value="mic">Micrófono</option><option value="out">Lo que suena en la app (resampleo)</option></select></label>
+          <label class="fld">Calidad<select id="recQ"><option value="hi">Alta · 44 kHz</option><option value="sk">Lo-fi SK-5 · 9,4 kHz 8 bits</option></select></label>
+        </div>
+        <p class="hint">Toca <b>● Grabar</b>, haz el sonido y toca <b>■ Detener</b> (máx. 10 s). Recorta arrastrando los bordes de la onda. Los pads A–D también se tocan con las teclas <kbd>1</kbd>–<kbd>4</kbd> y en el secuenciador de Ritmo.</p>
+      </div>
+      <div id="banks" class="banks"></div>
+    </section>
+
+    <!-- ======== RITMO ======== -->
+    <section class="tab" id="t-ritmo">
+      <div class="card">
+        <h2><img class="hi" src="assets/tab-ritmo.webp" alt="">Caja de ritmos <small>toca un paso para activarlo · otra vez para acentuarlo · otra vez para borrarlo</small></h2>
+        <div class="row wrap">
+          <label class="fld">Patrón<select id="patSel"></select></label>
+          <label class="fld">Kit<select id="kitSel"><option value="808">TR-808 (redondo)</option><option value="909">TR-909 (golpeado)</option><option value="lofi">Lo-fi (sucio)</option></select></label>
+          <button class="btn" id="seqClear">Borrar patrón</button>
+        </div>
+        <div class="knobs sm" id="seqKnobs"></div>
+      </div>
+      <div class="card seqcard"><div id="seq" class="seq"></div></div>
+    </section>
+
+    <!-- ======== EFECTOS ======== -->
+    <section class="tab" id="t-efectos">
+      <div class="card">
+        <h2><img class="hi" src="assets/tab-efectos.webp" alt="">Efectos <small>se aplican al teclado y al sampler</small></h2>
+        <div class="knobs" id="fxKnobs"></div>
+        <div class="row wrap">
+          <label class="fld">Tiempo del eco<select id="delayDiv"><option>1/4</option><option>1/8</option><option selected>1/8.</option><option>1/16</option><option>1/4T</option><option>1/8T</option></select></label>
+          <label class="fld">Tamaño de la sala<select id="revSize"><option value="1.2">Pieza</option><option value="2.6" selected>Sala</option><option value="5">Catedral</option></select></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Mezcla</h2>
+        <div class="knobs" id="mixKnobs"></div>
+      </div>
+      <div class="card">
+        <h2>Teclado MIDI</h2>
+        <p class="hint" id="midiInfo">Conecta un teclado MIDI por USB (Chrome, Edge o Android) y toca: Vibra Sampler lo detecta solo.</p>
+      </div>
+    </section>
+
+    <footer class="credit">
+      <img src="assets/vb-badge.webp" alt="Logo Estudio Creativo Vibarachokit" width="44" height="44">
+      <span>Creado por<b>Vibarachokit (Ibar Araya)</b>Estudio Creativo Vibarachokit</span>
+      <button class="btn install" id="installBtn" hidden>📲 Instalar app</button>
+    </footer>
+  </main>
+</div>
+
+<!-- ======== TECLADO ======== -->
+<div class="dock">
+  <div class="dockbar">
+    <div class="pads">
+      <button class="pad" data-b="0" style="--c:#ff4f8b">A</button>
+      <button class="pad" data-b="1" style="--c:#ffd23f">B</button>
+      <button class="pad" data-b="2" style="--c:#2bd9c5">C</button>
+      <button class="pad" data-b="3" style="--c:#4aa8ff">D</button>
+    </div>
+    <div class="oct"><button id="octDown" aria-label="Bajar octava">◀</button><span id="octVal">Do3</span><button id="octUp" aria-label="Subir octava">▶</button></div>
+    <button class="tog" id="holdBtn" aria-pressed="false" title="Sostener notas">HOLD</button>
+    <button class="tog" id="arpQuick" aria-pressed="false" title="Arpegiador">ARP</button>
+  </div>
+  <div id="kbd" class="kbd" aria-label="Teclado"></div>
+</div>
+
+<dialog id="about">
+  <div class="dlg">
+    <img class="dlglogo" src="assets/wordmark.webp" alt="Vibra Sampler"><div class="row between"><h2>Cómo usar Vibra Sampler</h2><button class="btn" id="aboutClose" aria-label="Cerrar">✕</button></div>
+    <ol>
+      <li><b>Sonidos:</b> elige un instrumento y toca el teclado de abajo (puedes deslizar el dedo).</li>
+      <li><b>Sampler:</b> graba tu voz, un objeto o lo que suena en la app en los bancos A–D, recórtalo y tócalo afinado en el teclado o como pad.</li>
+      <li><b>Ritmo:</b> elige un patrón, toca ▶ y arma tu beat. Los pads del sampler también se secuencian.</li>
+      <li><b>Arpegiador y LFO</b> para líneas electrónicas y wobble; <b>Efectos</b> para reverb, eco, distorsión y lo-fi.</li>
+      <li><b>● REC</b> graba todo en un archivo WAV listo para tu editor.</li>
+    </ol>
+    <p class="hint">Teclado del computador: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> = notas · <kbd>Z</kbd>/<kbd>X</kbd> octava · <kbd>1</kbd>–<kbd>4</kbd> pads · <kbd>Espacio</kbd> ritmo.</p>
+    <div class="vb"><span class="plate"><img src="assets/vb-full.webp" alt="Logo Vibarachokit Estudio Creativo"></span>Creado por<b>Vibarachokit (Ibar Araya)</b>Estudio Creativo Vibarachokit</div>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

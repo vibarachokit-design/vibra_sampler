@@ -37,6 +37,67 @@ const PRESETS = [
 const BANK_COLORS = ['#ff4f8b','#ffd23f','#2bd9c5','#4aa8ff'];
 
 /* =====================================================================
+   SONIDOS REALES (50 Best Free Synth Samples · LANDR)
+   f: archivo · n: nombre · c: loop / bajo / shot · b: tempo · k: tonalidad
+   r: nota raíz (MIDI) · bt: largo del loop en tiempos · fr: muestras a 44,1 kHz
+   ===================================================================== */
+const REAL = [
+  {"f":"7b9-keyamin-120bpm.mp3","n":"Acorde 7b9 (multi)","c":"loop","b":120,"k":"Lam","r":69,"bt":32,"fr":705600},
+  {"f":"softjunochords-2bar-keybmaj-61bpm.mp3","n":"Acordes Juno suaves","c":"loop","b":61,"k":"Si","r":71,"bt":8,"fr":347016},
+  {"f":"ob-6chords-keyfmin-123bpm.mp3","n":"Acordes OB-6","c":"loop","b":125.0,"k":"Fam","r":65,"bt":32,"fr":677376},
+  {"f":"prophet-chords-loop-glued-100bpm.mp3","n":"Acordes Prophet","c":"loop","b":100,"k":null,"r":60,"bt":16,"fr":423360},
+  {"f":"arp-loop-keycmin-124bpm.mp3","n":"Arpegio","c":"loop","b":124,"k":"Dom","r":60,"bt":32,"fr":682838},
+  {"f":"brighterday-8bar-keybmin-132bpm.mp3","n":"Brighter Day","c":"loop","b":132,"k":"Sim","r":71,"bt":32,"fr":641455},
+  {"f":"edptk-celestial-1-keyf-min-120bpm.mp3","n":"Celestial","c":"loop","b":120,"k":"Fa#m","r":66,"bt":32,"fr":705600},
+  {"f":"dr3-synth-loop-17-wet-140-bm.mp3","n":"DR3 sinte húmedo","c":"loop","b":140,"k":"Sim","r":71,"bt":16,"fr":302400},
+  {"f":"gallophorse-4bar-keyamin-127bpm.mp3","n":"Galope","c":"loop","b":127,"k":"Lam","r":69,"bt":16,"fr":333355},
+  {"f":"juno-pad-keyebmin-105bpm.mp3","n":"Juno pad","c":"loop","b":105,"k":"Mibm","r":63,"bt":32,"fr":806400},
+  {"f":"synth-lead-keyemin-70bpm.mp3","n":"Lead de sinte","c":"loop","b":70,"k":"Mim","r":64,"bt":16,"fr":604800},
+  {"f":"lofi-house-synth-122-bpm-a.mp3","n":"Lo-fi house A","c":"loop","b":122,"k":"La","r":69,"bt":16,"fr":347016},
+  {"f":"lofi-house-synth-122-bpm-g-001.mp3","n":"Lo-fi house G","c":"loop","b":122,"k":"Sol","r":67,"bt":16,"fr":347016},
+  {"f":"mc-202-melody-5-125bpm.mp3","n":"MC-202 melodía 5","c":"loop","b":125,"k":null,"r":60,"bt":8,"fr":169344},
+  {"f":"mc-202-melody-9-b-125bpm.mp3","n":"MC-202 melodía 9B","c":"loop","b":125,"k":null,"r":60,"bt":8,"fr":169344},
+  {"f":"jazzfeezy-lp-melody-4bar-keyamin-123bpm.mp3","n":"Melodía Jazzfeezy 123","c":"loop","b":123,"k":"Lam","r":69,"bt":32,"fr":688390},
+  {"f":"jazzfeezy-lp-melody-4bar-keyamin-94bpm.mp3","n":"Melodía Jazzfeezy 94","c":"loop","b":94,"k":"Lam","r":69,"bt":16,"fr":450383},
+  {"f":"op1-damage-keyamin-137bpm.mp3","n":"OP-1 Damage","c":"loop","b":137,"k":"Lam","r":69,"bt":16,"fr":309022},
+  {"f":"landr-sess-synth-organ-03-keycmaj-90bpm.mp3","n":"Órgano de sesión","c":"loop","b":90,"k":"Do","r":60,"bt":64,"fr":1881600},
+  {"f":"otv-dream-keyc-min-140bpm.mp3","n":"OTV Dream","c":"loop","b":140,"k":"Do#m","r":61,"bt":32,"fr":604800},
+  {"f":"cs-fs-synth-pad-rev-layered-gbmin-160bpm.mp3","n":"Pad en reversa","c":"loop","b":160,"k":"Fa#m","r":66,"bt":32,"fr":529200},
+  {"f":"nm-chainsaw-pad-2-130bpm-amin.mp3","n":"Pad motosierra","c":"loop","b":130,"k":"Lam","r":69,"bt":32,"fr":651323},
+  {"f":"ftf-watermelon-kiwi-pad-keygmaj-113bpm.mp3","n":"Pad Watermelon Kiwi","c":"loop","b":113,"k":"Sol","r":67,"bt":32,"fr":749310},
+  {"f":"pads-andalusia-keyg-min-118bpm.mp3","n":"Pads Andalucía","c":"loop","b":118,"k":"Labm","r":68,"bt":64,"fr":1435119},
+  {"f":"pads-banger-keyc-min-149bpm.mp3","n":"Pads Banger","c":"loop","b":149,"k":"Do#m","r":61,"bt":32,"fr":568269},
+  {"f":"short-edsclusive-1-keyamin-138bpm.mp3","n":"Short 1","c":"loop","b":138,"k":"Lam","r":69,"bt":8,"fr":153391},
+  {"f":"synth-2-banger-keyc-min-149bpm.mp3","n":"Sinte Banger","c":"loop","b":149,"k":"Do#m","r":61,"bt":32,"fr":568269},
+  {"f":"l-as-05-synth-phaser-keyamin-122bpm.mp3","n":"Sinte con phaser","c":"loop","b":122,"k":"Lam","r":69,"bt":16,"fr":347017},
+  {"f":"horn-synth-loop-keyamin-127bpm.mp3","n":"Sinte trompeta","c":"loop","b":127,"k":"Lam","r":69,"bt":8,"fr":166677},
+  {"f":"haviitz-sixfeet-synthfx-4bar-keygmin-87bpm.mp3","n":"Six Feet · efectos","c":"loop","b":87,"k":"Solm","r":67,"bt":16,"fr":486621},
+  {"f":"start-1-edsclusive-keyamin-162bpm.mp3","n":"Start 1","c":"loop","b":162,"k":"Lam","r":69,"bt":32,"fr":522667},
+  {"f":"whitesnd-01b-keyf-min-120bpm.mp3","n":"White Sound 01B","c":"loop","b":120,"k":"Fa#m","r":66,"bt":16,"fr":352800},
+  {"f":"yelp-1-edsclusive-keyf-min-138bpm.mp3","n":"Yelp","c":"loop","b":138,"k":"Fa#m","r":66,"bt":16,"fr":306783},
+  {"f":"jazzfeezy-lp-melody-4bar-keycmin-130bpm.mp3","n":"Bajo melódico Jazzfeezy","c":"bajo","b":130,"k":"Dom","r":60,"bt":32,"fr":651323},
+  {"f":"juno-60-bass-133-f-125bpm.mp3","n":"Juno 60 · bajo 133","c":"bajo","b":125,"k":"Fa#","r":66,"bt":16,"fr":338688},
+  {"f":"juno-60-bass-86-bb-125bpm.mp3","n":"Juno 60 · bajo 86","c":"bajo","b":125,"k":"Sib","r":70,"bt":8,"fr":169344},
+  {"f":"chord-1-g.mp3","n":"Acorde 1","c":"shot","b":null,"k":"Sol","r":67,"bt":null,"fr":54557},
+  {"f":"chord-2-f.mp3","n":"Acorde 2","c":"shot","b":null,"k":"Fa#","r":66,"bt":null,"fr":45268},
+  {"f":"synth-chord-lead1-cmaj7.mp3","n":"Acorde lead Do maj7","c":"shot","b":null,"k":"Do","r":60,"bt":null,"fr":360144},
+  {"f":"coy-crawlers-synth-105bpm-g.mp3","n":"Crawlers","c":"shot","b":105,"k":"Sol","r":67,"bt":null,"fr":201600},
+  {"f":"l-phrase-musical-001-keydmin-123bpm.mp3","n":"Frase 001","c":"shot","b":123,"k":"Rem","r":62,"bt":null,"fr":515831},
+  {"f":"l-phrase-musical-016-keycmin-123bpm.mp3","n":"Frase 016","c":"shot","b":123,"k":"Dom","r":60,"bt":null,"fr":214660},
+  {"f":"l-phrase-musical-017-dmin-123bpm.mp3","n":"Frase 017","c":"shot","b":123,"k":"Rem","r":62,"bt":null,"fr":313774},
+  {"f":"l-phrase-musical-022-keyamin-124bpm.mp3","n":"Frase 022","c":"shot","b":124,"k":"Lam","r":69,"bt":null,"fr":42563},
+  {"f":"l-phrase-musical-024-120bpm.mp3","n":"Frase 024","c":"shot","b":120,"k":null,"r":60,"bt":null,"fr":203904},
+  {"f":"pad-1-ebmaj7.mp3","n":"Pad Mib maj7","c":"shot","b":null,"k":"Mib","r":63,"bt":null,"fr":441000},
+  {"f":"cautionpluck-c.mp3","n":"Pluck Caution","c":"shot","b":null,"k":"Do","r":60,"bt":null,"fr":229340},
+  {"f":"soundtrack-bmaj-bmin-120bpm.mp3","n":"Soundtrack","c":"shot","b":120,"k":"Si","r":71,"bt":null,"fr":705600},
+  {"f":"steel-stab-one-shot-d.mp3","n":"Stab metálico","c":"shot","b":null,"k":"Re","r":62,"bt":null,"fr":77175},
+  {"f":"wt-fd-synth-matter-c.mp3","n":"Synth Matter","c":"shot","b":null,"k":"Do","r":60,"bt":null,"fr":230136}
+];
+const REAL_CATS = { loop:'Loops de sinte', bajo:'Bajos', shot:'One-shots y frases' };
+const REAL_P = { attack:.002, decay:1, sustain:1, release:.3, cutoff:18000, res:0, envAmt:0, width:0, glide:0, vol:.9 };
+const REAL_PRESETS = REAL.map((r, i) => ({ id:'real' + i, cat:'Reales', name:r.n, type:'real', real:r, ri:i, p:REAL_P }));
+
+/* =====================================================================
    ESTADO
    ===================================================================== */
 const S = {
@@ -48,9 +109,10 @@ const S = {
   fx: Object.assign({ rev:.22, revSize:2.6, delay:.15, fb:.38, delayDiv:'1/8.', chorus:.15, drive:0, bits:16, down:1, master:.8, synth:.8, samp:.9, drums:.85 }, store.get('fx', {})),
   lfo: Object.assign({ dest:'off', rate:'1/4', depth:.5 }, store.get('lfo', {})),
   arp: Object.assign({ on:false, mode:'up', rate:'1/16', oct:2, gate:.6, latch:false, swing:0 }, store.get('arp', {}), { notes:[], pressed:new Set(), i:0, dir:1, next:null }),
+  realSync: store.get('realSync', true), realCat: store.get('realCat', 'loop'), ritLoop: store.get('ritLoop', ''),
   seq: { playing:false, step:0, next:0, origin:0, swing:store.get('swing', .12), kit:store.get('kit','808'), pat:store.get('pat', null), mutes:new Set(store.get('mutes', [])) },
 };
-const presetById = id => PRESETS.find(p => p.id === id);
+const presetById = id => PRESETS.find(p => p.id === id) || REAL_PRESETS.find(p => p.id === id);
 S.P = Object.assign({}, (presetById(S.inst) || PRESETS[0]).p, store.get('P', {}));
 
 /* =====================================================================
@@ -259,6 +321,16 @@ function buildSource(v, pr, t){
       const ch = addNoise(v, .3, src, 'bandpass', f * 3, 2); ch.gain.setValueAtTime(.3 * v.vel, t); ch.gain.setTargetAtTime(.0, t, .03);
       break;
     }
+    case 'real': {
+      const r = pr.real, buf = realReady(r); if (!buf){ realLoad(r).catch(() => {}); return; }
+      const s = ctx.createBufferSource(); s.buffer = buf;
+      s.playbackRate.value = Math.pow(2, (n - r.r) / 12); if (s.detune) A.lfoPitch.connect(s.detune);
+      const lead = realLead(r, buf);
+      if (r.c !== 'shot'){ s.loop = true; s.loopStart = lead; s.loopEnd = Math.min(buf.duration, lead + (r.bt ? r.bt * 60 / r.b : buf.duration)); }
+      s.connect(src); v.src.push(s); v.noFreq = true; v.offset = lead;
+      if (r.c === 'shot'){ v.oneshot = false; }
+      break;
+    }
     case 'sample': {
       const bk = banks[pr.bank]; const buf = bankBuffer(bk); if (!buf) return;
       const s = ctx.createBufferSource(); s.buffer = buf;
@@ -306,7 +378,7 @@ function voiceOn(note, vel = .8, t){
   const lvl = (.25 + .75 * vel) * P.vol * .5, g = v.va.gain;
   g.setValueAtTime(0, t); g.linearRampToValueAtTime(lvl, t + Math.max(.002, P.attack)); g.setTargetAtTime(lvl * P.sustain, t + Math.max(.002, P.attack), Math.max(.01, P.decay / 3));
   v.lvl = lvl;
-  for (const s of v.src) s.start(t);
+  for (const s of v.src) s.start(t, v.offset || 0);
   if (v.oneshot){ const end = t + v.dur; for (const s of v.src) try { s.stop(end + .02); } catch {} v.released = true; v.end = end; }
   v.src[0].onended = () => { try { v.va.disconnect(); } catch {} const i = voices.indexOf(v); if (i >= 0) voices.splice(i, 1); };
   voices.push(v);
@@ -501,6 +573,99 @@ async function loadFileToBank(i, file){
 }
 
 /* =====================================================================
+   SONIDOS REALES: carga, reproducción en loop y bancos
+   ===================================================================== */
+const realBufs = new Map();
+function realReady(r){ const e = realBufs.get(r.f); return e && e.buf && e.ctx === ctx ? e.buf : null; }
+function realLoad(r){
+  const e = realBufs.get(r.f); if (e && e.ctx === ctx) return e.p;
+  const p = fetch('assets/samples/' + r.f).then(res => { if (!res.ok) throw new Error(res.status); return res.arrayBuffer(); })
+    .then(ab => new Promise((ok, ko) => ctx.decodeAudioData(ab, ok, ko)))
+    .then(buf => { const x = realBufs.get(r.f); if (x) x.buf = buf; return buf; });
+  realBufs.set(r.f, { ctx, p, buf:null });
+  p.catch(() => realBufs.delete(r.f));
+  return p;
+}
+// si el navegador no recorta el relleno del MP3, se salta al inicio real del sonido
+function realLead(r, buf){ const extra = buf.length - r.fr * buf.sampleRate / 44100; return extra > 1000 ? 1105 / 44100 : 0; }
+const RP = { src:null, g:null, i:-1, r:null, sync:false, tok:0, viaRit:false };
+const barDur = () => 4 * 60 / S.bpm;
+async function realPlay(i, viaRit = false){
+  await initAudio();
+  const tok = ++RP.tok; realStop(true);
+  const r = REAL[i]; RP.i = i; RP.viaRit = viaRit; markReal();
+  let buf; try { buf = await realLoad(r); } catch { if (tok === RP.tok){ RP.i = -1; markReal(); } toast('No se pudo cargar el sonido.'); return; }
+  if (tok !== RP.tok) return;
+  const s = ctx.createBufferSource(); s.buffer = buf;
+  const g = ctx.createGain(); g.gain.value = .85; s.connect(g); g.connect(A.samp);
+  const loop = r.c !== 'shot', lead = realLead(r, buf), sync = loop && !!r.b && S.realSync;
+  let t = ctx.currentTime + .03;
+  if (loop){ s.loop = true; s.loopStart = lead; s.loopEnd = Math.min(buf.duration, lead + (r.bt ? r.bt * 60 / r.b : buf.duration)); }
+  if (sync){ s.playbackRate.value = S.bpm / r.b; if (S.seq.playing){ const k = Math.ceil((t - S.seq.origin) / barDur() - 1e-3); t = S.seq.origin + Math.max(0, k) * barDur(); } }
+  s.start(t, lead);
+  s.onended = () => { if (RP.src === s){ RP.src = null; RP.i = -1; markReal(); lcd(); } };
+  Object.assign(RP, { src:s, g, r, sync });
+  markReal(); lcd();
+}
+function realStop(keep){
+  if (RP.src && ctx){ try { RP.g.gain.setTargetAtTime(0, ctx.currentTime, .015); RP.src.onended = null; RP.src.stop(ctx.currentTime + .08); } catch {} }
+  RP.src = null; if (!keep){ RP.tok++; RP.i = -1; RP.viaRit = false; } markReal(); lcd();
+}
+function realResync(){ if (RP.src && RP.sync && ctx) RP.src.playbackRate.value = S.bpm / RP.r.b; }
+function realTransport(on){
+  const rit = S.ritLoop === '' ? -1 : +S.ritLoop;
+  if (on){
+    if (rit >= 0) realPlay(rit, true);
+    else if (RP.src && RP.sync) realPlay(RP.i, RP.viaRit);   // vuelve a entrar a compás con el ritmo
+  } else if (RP.viaRit) realStop();
+}
+async function realToBank(i, b){
+  await initAudio();
+  const r = REAL[i]; let buf;
+  try { buf = await realLoad(r); } catch { toast('No se pudo cargar el sonido.'); return; }
+  const lead = realLead(r, buf), sr = buf.sampleRate, a = Math.floor(lead * sr);
+  let n = buf.length - a; if (r.c !== 'shot' && r.bt) n = Math.min(n, Math.round(r.bt * 60 / r.b * sr));
+  n = Math.min(n, Math.floor(sr * 20));
+  const d = new Float32Array(n);
+  for (let c = 0; c < buf.numberOfChannels; c++){ const ch = buf.getChannelData(c); for (let k = 0; k < n; k++) d[k] += ch[a + k] / buf.numberOfChannels; }
+  Object.assign(banks[b], { data:normalize(d), sr, start:0, end:1, rev:false, cache:null, name:r.n.slice(0, 24), root:r.r, pitch:0,
+    mode:r.c === 'shot' ? 'teclado' : 'oneshot', loop:false });
+  renderBank(b); saveBank(b); markInst();
+  toast(`“${r.n}” cargado en el banco ${'ABCD'[b]}`);
+}
+function markReal(){
+  $$('.ritem').forEach(el => { const i = +el.dataset.i, on = RP.i === i; el.classList.toggle('playing', on); const pb = el.querySelector('.rplay'); pb.textContent = on ? '■' : '▶'; pb.setAttribute('aria-label', (on ? 'Detener ' : 'Escuchar ') + REAL[i].n); });
+}
+function realMeta(r){
+  const parts = [r.c === 'shot' ? 'One-shot' : r.c === 'bajo' ? 'Bajo' : 'Loop'];
+  if (r.k) parts.push(r.k); if (r.b) parts.push(Math.round(r.b) + ' BPM'); if (r.bt) parts.push(r.bt / 4 + ' comp.');
+  return parts.join(' · ');
+}
+function renderReal(){
+  const cats = $('#realCats'); cats.innerHTML = '';
+  for (const [k, lbl] of Object.entries(REAL_CATS)){
+    const n = REAL.filter(r => r.c === k).length;
+    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', S.realCat === k); b.textContent = `${lbl} (${n})`;
+    b.onclick = () => { S.realCat = k; store.set('realCat', k); renderReal(); };
+    cats.appendChild(b);
+  }
+  const host = $('#realList'); host.innerHTML = '';
+  REAL.forEach((r, i) => {
+    if (r.c !== S.realCat) return;
+    const el = document.createElement('div'); el.className = 'ritem'; el.dataset.i = i;
+    el.innerHTML = `<button class="rplay" aria-label="Escuchar">▶</button><div class="rname"><b></b><small></small></div>
+      <button class="ruse" data-id="real${i}" title="Tocarlo en el teclado">🎹</button>
+      <div class="rbanks" role="group" aria-label="Cargar en un banco">${[0,1,2,3].map(b => `<button data-b="${b}" style="--c:${BANK_COLORS[b]}" title="Cargar en el banco ${'ABCD'[b]}">${'ABCD'[b]}</button>`).join('')}</div>`;
+    el.querySelector('b').textContent = r.n; el.querySelector('small').textContent = realMeta(r);
+    el.querySelector('.rplay').onclick = () => RP.i === i ? realStop() : realPlay(i);
+    el.querySelector('.ruse').onclick = () => selectInst('real' + i, true);
+    el.querySelectorAll('.rbanks button').forEach(bb => bb.onclick = () => realToBank(i, +bb.dataset.b));
+    host.appendChild(el);
+  });
+  markReal(); markInst();
+}
+
+/* =====================================================================
    CAJA DE RITMOS (síntesis 808 / 909)
    ===================================================================== */
 const TRACKS = [
@@ -597,6 +762,7 @@ function setPlaying(on){
   initAudio().then(() => {
     S.seq.playing = on;
     if (on){ S.seq.step = 0; S.seq.next = ctx.currentTime + .06; S.seq.origin = S.seq.next; }
+    realTransport(on);
     $('#playBtn').classList.toggle('on', on); $('#playBtn').textContent = on ? '■' : '▶'; $('#playBtn').setAttribute('aria-label', on ? 'Detener ritmo' : 'Tocar ritmo');
     if (!on) $$('.st.now').forEach(e => e.classList.remove('now'));
     lcd();
@@ -606,7 +772,7 @@ function setBpm(b){
   const old = stepDur();
   S.bpm = clamp(Math.round(b), 50, 220); store.set('bpm', S.bpm); $('#bpmVal').textContent = S.bpm;
   if (ctx && S.seq.playing){ S.seq.origin = S.seq.next - S.seq.step * stepDur(); }
-  applyFx(); applyLfo(); lcd();
+  applyFx(); applyLfo(); realResync(); lcd();
 }
 
 /* =====================================================================
@@ -709,7 +875,7 @@ function renderPresets(){
   host.appendChild(g);
   markInst();
 }
-function markInst(){ $$('.pbtn').forEach(b => b.classList.toggle('on', b.dataset.id === S.inst)); $$('.bank .use').forEach((b, i) => { b.classList.toggle('on', S.inst === 'bank' + i); }); }
+function markInst(){ $$('.pbtn, .ruse').forEach(b => b.classList.toggle('on', b.dataset.id === S.inst)); $$('.bank .use').forEach((b, i) => { b.classList.toggle('on', S.inst === 'bank' + i); }); }
 function selectInst(id, loadParams){
   allNotesOff();
   S.inst = id; store.set('inst', id);
@@ -724,7 +890,10 @@ function selectInst(id, loadParams){
   }
   markInst(); lcd();
   // vista previa corta
-  initAudio().then(() => { if (!S.arp.on){ const n = id.startsWith('bank') ? (banks[+id.slice(4)]?.mode === 'oneshot' ? 60 : 60) : (pr && pr.cat === 'Bajos' ? 36 : 60); voiceOn(n, .75); setTimeout(() => voiceOff(n), 380); } });
+  initAudio().then(async () => {
+    if (pr && pr.real){ try { await realLoad(pr.real); } catch { toast('No se pudo cargar el sonido.'); return; } }
+    if (!S.arp.on){ const n = pr && pr.real ? pr.real.r : id.startsWith('bank') ? 60 : (pr && pr.cat === 'Bajos' ? 36 : 60); const ms = pr && pr.real ? 900 : 380; voiceOn(n, .75); setTimeout(() => voiceOff(n), ms); }
+  });
 }
 
 // ---- Bancos del sampler ----
@@ -849,7 +1018,7 @@ function kbdPointer(){
 // ---- Pantalla LCD ----
 function lcd(){
   const pr = currentPreset();
-  const num = pr.num ? String(pr.num).padStart(2, '0') : 'S' + 'ABCD'[pr.bank];
+  const num = pr.real ? 'R' + String(pr.ri + 1).padStart(2, '0') : pr.num ? String(pr.num).padStart(2, '0') : 'S' + 'ABCD'[pr.bank];
   $('#lcd1').textContent = `${num} ${(pr.name || '').toUpperCase()}`;
   const parts = [`BPM ${S.bpm}`, `OCT ${S.oct}`]; if (S.arp.on) parts.push('ARP'); if (S.hold) parts.push('HOLD'); if (S.seq.playing) parts.push('▶ ' + (S.seq.patName || '')); if (sessionRec) parts.push('● REC');
   $('#lcd2').textContent = parts.join(' · ');
@@ -917,6 +1086,10 @@ function wire(){
   const ps = $('#patSel'); ps.innerHTML = Object.keys(PATTERNS).map(n => `<option>${n}</option>`).join('') + '<option value="" disabled>— Mi patrón —</option>';
   ps.value = store.get('patName', 'House'); S.seq.patName = ps.value;
   ps.onchange = () => { const n = ps.value; S.seq.pat = patFrom(n); S.seq.patName = n; store.set('pat', S.seq.pat); store.set('patName', n); if (PATTERNS[n].bpm) setBpm(PATTERNS[n].bpm); renderSeq(); lcd(); };
+  $('#realSync').checked = S.realSync; $('#realSync').onchange = e => { S.realSync = e.target.checked; store.set('realSync', S.realSync); if (RP.src) realPlay(RP.i, RP.viaRit); };
+  $('#realStop').onclick = () => realStop();
+  const rl = $('#ritLoop'); rl.innerHTML = '<option value="">Ninguno</option>' + REAL.map((r, i) => r.c === 'shot' ? '' : `<option value="${i}">${r.n.replace(/[<>&]/g, '')} · ${Math.round(r.b)} BPM</option>`).join('');
+  rl.value = S.ritLoop; rl.onchange = () => { S.ritLoop = rl.value; store.set('ritLoop', S.ritLoop); if (S.ritLoop === ''){ if (RP.viaRit) realStop(); } else if (S.seq.playing) realPlay(+S.ritLoop, true); };
   $('#kitSel').value = S.seq.kit; $('#kitSel').onchange = e => { S.seq.kit = e.target.value; store.set('kit', S.seq.kit); initAudio().then(() => drum('kick', ctx.currentTime, .9)); };
   $('#seqClear').onclick = () => { S.seq.pat = patFrom('Vacío'); store.set('pat', S.seq.pat); renderSeq(); };
   $$('.pad').forEach(p => { const i = +p.dataset.b; p.addEventListener('pointerdown', e => { e.preventDefault(); initAudio().then(() => playPad(i)); }); p.addEventListener('pointerup', () => stopPad(i)); p.addEventListener('pointerleave', () => stopPad(i)); });
@@ -940,8 +1113,8 @@ function wire(){
   factorySamples();
   await loadBanks();
   $('#bpmVal').textContent = S.bpm;
-  buildKnobs(); renderPresets(); renderBanks(); renderSeq(); renderKbd(); kbdPointer(); wire(); lcd(); initMidi();
+  buildKnobs(); renderPresets(); renderReal(); renderBanks(); renderSeq(); renderKbd(); kbdPointer(); wire(); lcd(); initMidi();
   if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone) $('#midiInfo').insertAdjacentHTML('afterend', '<p class="hint">📲 Para instalarla en iPhone: Compartir → “Agregar a inicio”.</p>');
-  window.__vs = { S, banks, voices, noteOn, noteOff, setPlaying, playPad, initAudio, A:() => A, ctx:() => ctx, selectInst };
+  window.__vs = { S, banks, voices, noteOn, noteOff, setPlaying, playPad, initAudio, A:() => A, ctx:() => ctx, selectInst, REAL, RP, realPlay, realStop, realToBank, setBpm };
 })();
 })();

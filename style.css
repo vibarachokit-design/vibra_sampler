@@ -252,3 +252,57 @@ h2 .hi{height:30px;width:auto;vertical-align:middle;margin:-6px 8px -4px 0;borde
 .rbanks button{width:26px;height:40px;border-radius:8px;border:1px solid var(--line);background:#1d1f24;color:var(--c);font-weight:700;font-size:12px}
 .rbanks button:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,#1d1f24)}
 @media (max-width:420px){.rlist{grid-template-columns:1fr}.rbanks button{width:24px}}
+
+/* ===== Patrones A–H, Bajo 303 y modo canción ===== */
+.btn.sm{min-height:34px;padding:0 10px;font-size:12.5px;align-self:center}
+.slotbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.slotbar>span{font-size:12px;color:var(--mute)}
+.slots{display:flex;gap:4px;flex-wrap:wrap}
+.slot{position:relative;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#16171b;font-weight:700;color:var(--mute)}
+.slot.used::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#ff7a1a99}
+.slot[aria-pressed="true"]{background:var(--or);color:#1b0d02;border-color:transparent;box-shadow:0 0 12px #ff7a1a66}
+.slot[aria-pressed="true"].used::after{background:#1b0d02}
+.bgrid{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.bst{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:64px;padding:4px 0;border-radius:9px;border:1px solid #2c2e35;background:#121316;color:var(--mute)}
+.bst:nth-child(4n+1){background:#191a1f}
+.bst small{font-size:9.5px;opacity:.6}
+.bst b{font-size:12px;color:#777}
+.bst i{font-style:normal;font-size:10px;display:flex;gap:2px;min-height:13px;color:#ffd23f}
+.bst em{font-style:normal;font-weight:800;padding:0 3px;border-radius:3px;background:#ff4f8b;color:#1b0d02;font-size:9px;line-height:13px}
+.bst em.s{background:#2bd9c5}
+.bst.on{border-color:#ff7a1a;background:color-mix(in srgb,#ff7a1a 22%,#121316)}
+.bst.on b{color:#fff}
+.bst.acc{background:color-mix(in srgb,#ff7a1a 42%,#121316)}
+.bst.sl::after{content:"";position:absolute;right:-6px;top:50%;width:8px;height:2px;background:#2bd9c5;z-index:1}
+.bst.sel{outline:2px solid #fff;outline-offset:1px}
+.bst.now{box-shadow:0 0 0 2px #ffd23f inset,0 0 14px #ffd23f88}
+.bed{margin-top:12px;display:grid;gap:10px}
+.bkeys{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.bkeys button{min-height:48px;border-radius:8px;font-size:11px;font-weight:700;padding:0}
+.bkeys .wht{background:#efece3;color:#222;border:1px solid #bbb}
+.bkeys .blk{background:#1b1c20;color:#ddd;border:1px solid #444}
+.bkeys button.on{background:var(--or);color:#1b0d02;border-color:transparent;box-shadow:0 0 12px #ff7a1a88}
+.bflags{display:flex;gap:6px;flex-wrap:wrap}
+.bflags .tog{flex:1 1 80px}
+#bAcc[aria-pressed="true"]{background:#ff4f8b;box-shadow:0 0 12px #ff4f8b66}
+#bSlide[aria-pressed="true"]{background:#2bd9c5;box-shadow:0 0 12px #2bd9c566}
+.song{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.song .blk{flex:none;display:grid;gap:2px;justify-items:start;min-width:84px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:#16171b;font-size:12px;color:var(--ink);text-align:left}
+.song .blk small{font-size:10px;color:var(--mute)}
+.song .blk span{display:flex;gap:4px;align-items:center}
+.song .blk em{font-style:normal;font-size:10px;color:#ffd23f}
+.song .blk i{font-style:normal;font-size:11px;color:var(--or);font-weight:700}
+.song .blk.sel{border-color:#fff}
+.song .blk.now{border-color:#ffd23f;box-shadow:0 0 14px #ffd23f66;background:#2a2410}
+.song .blk.add{justify-items:center;align-content:center;color:var(--mute);border-style:dashed}
+.song .blk.add b{font-size:20px;color:var(--or)}
+.songed{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;margin-bottom:8px;background:#121316}
+#songInfo{margin:0}
+@media (max-width:700px){
+  .bgrid{grid-template-columns:repeat(8,1fr)}
+  .bkeys button{min-height:52px;font-size:10px}
+  .bst.sl:nth-child(8n)::after{display:none}
+}
+@media (max-width:400px){ .bkeys{gap:2px} .bkeys button{font-size:9px} .slot{width:32px;height:34px} }
+.bst.nx{outline:2px dashed #ffffff88;outline-offset:1px}
+.bst.sl:nth-child(16)::after{display:none}

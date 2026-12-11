@@ -46,6 +46,7 @@
     <button role="tab" data-t="sonidos" aria-selected="true"><img class="ti" src="assets/tab-sonidos.webp" alt="">Sonidos</button>
     <button role="tab" data-t="sampler"><img class="ti" src="assets/tab-sampler.webp" alt="">Sampler</button>
     <button role="tab" data-t="ritmo"><img class="ti" src="assets/tab-ritmo.webp" alt="">Ritmo</button>
+    <button role="tab" data-t="bajo"><img class="ti" src="assets/tab-bajo.webp" alt="">Bajo 303</button>
     <button role="tab" data-t="efectos"><img class="ti" src="assets/tab-efectos.webp" alt="">Efectos</button>
   </nav>
 
@@ -112,14 +113,56 @@
       <div class="card">
         <h2><img class="hi" src="assets/tab-ritmo.webp" alt="">Caja de ritmos <small>toca un paso para activarlo · otra vez para acentuarlo · otra vez para borrarlo</small></h2>
         <div class="row wrap">
-          <label class="fld">Patrón<select id="patSel"></select></label>
+          <label class="fld">Plantilla<select id="patSel"></select></label>
           <label class="fld">Loop real<select id="ritLoop"></select></label>
           <label class="fld">Kit<select id="kitSel"><option value="808">TR-808 (redondo)</option><option value="909">TR-909 (golpeado)</option><option value="lofi">Lo-fi (sucio)</option></select></label>
           <button class="btn" id="seqClear">Borrar patrón</button>
         </div>
+        <div class="slotbar"><span>Patrón</span><div class="slots" id="dslots"></div><button class="btn sm" id="dCopy" type="button">Copiar</button><button class="btn sm" id="dPaste" type="button">Pegar</button></div>
         <div class="knobs sm" id="seqKnobs"></div>
       </div>
       <div class="card seqcard"><div id="seq" class="seq"></div></div>
+      <div class="card">
+        <h2>🎼 Modo canción <small>encadena patrones de ritmo y bajo para armar un tema completo</small><label class="sw" title="Activar modo canción"><input type="checkbox" id="songOn" aria-label="Modo canción"><span></span></label></h2>
+        <div class="song" id="song"></div>
+        <div class="songed" id="songEd" hidden>
+          <b id="seLab">Bloque</b>
+          <div class="row wrap">
+            <label class="fld">Ritmo<select id="seD"></select></label>
+            <label class="fld">Bajo 303<select id="seB"></select></label>
+            <label class="fld">Transponer bajo<select id="seT"></select></label>
+            <label class="fld">Repetir<select id="seR"></select></label>
+          </div>
+          <div class="row wrap"><button class="btn" id="seL" type="button">◀ Mover</button><button class="btn" id="seRt" type="button">Mover ▶</button><button class="btn" id="seDup" type="button">Duplicar</button><button class="btn" id="seDel" type="button">Quitar</button></div>
+        </div>
+        <div class="row between wrap"><p class="hint" id="songInfo"></p><button class="btn" id="songClear" type="button">Borrar canción</button></div>
+        <p class="hint">Con el modo canción encendido, ▶ toca los bloques en orden y vuelve a empezar. Apagado, se repiten el patrón de ritmo y el de bajo que tengas elegidos.</p>
+      </div>
+    </section>
+
+    <!-- ======== BAJO 303 ======== -->
+    <section class="tab" id="t-bajo">
+      <div class="card">
+        <h2><img class="hi" src="assets/tab-bajo.webp" alt="">Bajo 303 <small>línea ácida de 16 pasos que suena junto al ritmo (▶)</small><label class="sw" title="Bajo activo"><input type="checkbox" id="bassOn" aria-label="Bajo activo"><span></span></label></h2>
+        <div class="slotbar"><span>Patrón</span><div class="slots" id="bslots"></div><button class="btn sm" id="bCopy" type="button">Copiar</button><button class="btn sm" id="bPaste" type="button">Pegar</button></div>
+        <div class="row wrap">
+          <label class="fld">Plantilla<select id="bTpl"></select></label>
+          <label class="fld">Onda<select id="bWave"><option value="sawtooth">Sierra</option><option value="square">Cuadrada</option></select></label>
+          <button class="btn" id="bRand" type="button">🎲 Aleatorio ácido</button>
+          <button class="btn" id="bTrDn" type="button">− Semitono</button><button class="btn" id="bTrUp" type="button">+ Semitono</button>
+          <button class="btn" id="bClear" type="button">Borrar</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="bgrid" id="bgrid"></div>
+        <div class="bed">
+          <div class="row between wrap"><b id="bselLab">Paso 1</b><div class="row"><button class="btn sm" id="bPrev" type="button" aria-label="Paso anterior">◀</button><button class="btn sm" id="bNext" type="button" aria-label="Paso siguiente">▶</button><label class="fld chk"><input type="checkbox" id="bAdv" checked> Avanzar solo</label></div></div>
+          <div class="bkeys" id="bkeys"></div>
+          <div class="bflags"><button class="tog" id="bRest" type="button">Silencio</button><button class="tog" id="bOctDn" type="button">Oct ▼</button><button class="tog" id="bOctUp" type="button">Oct ▲</button><button class="tog" id="bAcc" type="button">Acento</button><button class="tog" id="bSlide" type="button">Slide</button></div>
+          <p class="hint">Elige un paso y toca una nota: pasa solo al siguiente. <b>Acento</b> la hace más fuerte y brillante; <b>Slide</b> desliza el tono hasta la nota siguiente sin volver a atacarla.</p>
+        </div>
+      </div>
+      <div class="card"><h2>Sonido del 303 <small>perilla: arrastra arriba/abajo · doble toque vuelve al valor inicial</small></h2><div class="knobs" id="bassKnobs"></div></div>
     </section>
 
     <!-- ======== EFECTOS ======== -->
@@ -174,6 +217,8 @@
       <li><b>Sonidos reales:</b> 50 loops y one-shots de sintes grabados. Escúchalos, tócalos en el teclado o cárgalos en un banco; en <b>Ritmo</b> elige un <b>Loop real</b> y sonará a compás con el beat.</li>
       <li><b>Sampler:</b> graba tu voz, un objeto o lo que suena en la app en los bancos A–D, recórtalo y tócalo afinado en el teclado o como pad.</li>
       <li><b>Ritmo:</b> elige un patrón, toca ▶ y arma tu beat. Los pads del sampler también se secuencian.</li>
+      <li><b>Bajo 303:</b> programa una línea ácida de 16 pasos con nota, octava, <b>acento</b> y <b>slide</b>, y moldéala con corte, resonancia y env. mod. Suena junto al ritmo.</li>
+      <li><b>Patrones A–H y modo canción:</b> guarda hasta 8 patrones de ritmo y 8 de bajo, y encadénalos en bloques (con repeticiones y transposición) para armar un tema completo.</li>
       <li><b>Arpegiador y LFO</b> para líneas electrónicas y wobble; <b>Efectos</b> para reverb, eco, distorsión y lo-fi.</li>
       <li><b>● REC</b> graba todo en un archivo WAV listo para tu editor.</li>
     </ol>
